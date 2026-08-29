@@ -1,0 +1,59 @@
+{
+  "name": "email-scheduler-backend",
+  "version": "1.0.0",
+  "description": "Production-grade email scheduling service",
+  "type": "module",
+  "main": "src/server.js",
+  "scripts": {
+    "dev": "node --watch src/server.js",
+    "worker": "node --watch src/workers/workerProcess.js",
+    "start": "node src/server.js",
+    "start:worker": "node src/workers/workerProcess.js",
+    "seed": "node src/utils/seed.js",
+    "prisma:generate": "prisma generate",
+    "prisma:migrate": "prisma migrate dev",
+    "prisma:push": "prisma db push",
+    "prisma:studio": "prisma studio",
+    "test": "node --experimental-vm-modules node_modules/jest/bin/jest.js --forceExit",
+    "test:watch": "node --experimental-vm-modules node_modules/jest/bin/jest.js --watch"
+  },
+  "dependencies": {
+    "@elastic/elasticsearch": "^8.13.0",
+    "@prisma/client": "^5.14.0",
+    "bullmq": "^5.8.0",
+    "@bull-board/api": "^5.18.0",
+    "@bull-board/express": "^5.18.0",
+    "axios": "^1.7.2",
+    "cookie-parser": "^1.4.6",
+    "cors": "^2.8.5",
+    "dotenv": "^16.4.5",
+    "express": "^4.19.2",
+    "express-rate-limit": "^7.3.1",
+    "helmet": "^7.1.0",
+    "joi": "^17.13.1",
+    "jsonwebtoken": "^9.0.2",
+    "nodemailer": "^6.9.13",
+    "passport": "^0.7.0",
+    "passport-google-oauth20": "^2.0.0",
+    "pino": "^9.2.0",
+    "pino-pretty": "^11.2.1",
+    "ioredis": "^5.4.1",
+    "uuid": "^10.0.0",
+    "zod": "^3.23.8"
+  },
+  "devDependencies": {
+    "jest": "^29.7.0",
+    "supertest": "^7.0.0",
+    "prisma": "^5.14.0"
+  },
+  "jest": {
+    "testEnvironment": "node",
+    "transform": {},
+    "testMatch": [
+      "**/tests/**/*.test.js"
+    ]
+  },
+  "engines": {
+    "node": ">=20.0.0"
+  }
+}
