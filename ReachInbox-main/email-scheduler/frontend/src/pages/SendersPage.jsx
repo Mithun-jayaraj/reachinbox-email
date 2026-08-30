@@ -8,21 +8,39 @@ import { Modal } from '../components/ui/Modal.jsx';
 import { LoadingSpinner } from '../components/ui/LoadingSpinner.jsx';
 
 function AddSenderModal({ onClose, onAdded }) {
-  const [form, setForm] = useState({ email: '', displayName: '', hourlyLimit: 100 });
+  const [form, setForm] = useState({ 
+    email: '', 
+    displayName: '', 
+    hourlyLimit: 100,
+    useCustomSmtp: false,
+    smtpHost: 'smtp.gmail.com',
+    smtpPort: 465,
+    smtpUser: '',
+    smtpPass: ''
+  });
   const [saving, setSaving] = useState(false);
 
-  const set = (k) => (e) => setForm((f) => ({ ...f, [k]: e.target.value }));
+  const set = (k) => (e) => setForm((f) => ({ ...f, [k]: e.target.type === 'checkbox' ? e.target.checked : e.target.value }));
 
   const handleSubmit = async (e) => {
     e.preventDefault();
     setSaving(true);
     try {
-      await senderService.create({
+      const payload = {
         email: form.email,
         displayName: form.displayName,
         hourlyLimit: Number(form.hourlyLimit),
-      });
-      toast.success('Sender added! Ethereal account auto-created.');
+      };
+      
+      if (form.useCustomSmtp) {
+        payload.smtpHost = form.smtpHost;
+        payload.smtpPort = Number(form.smtpPort);
+        payload.smtpUser = form.smtpUser || form.email;
+        payload.smtpPass = form.smtpPass;
+      }
+
+      await senderService.create(payload);
+      toast.success(form.useCustomSmtp ? 'Sender added with custom SMTP!' : 'Sender added! Ethereal account auto-created.');
       onAdded();
       onClose();
     } catch (err) {
@@ -33,7 +51,7 @@ function AddSenderModal({ onClose, onAdded }) {
   };
 
   return (
-    <Modal title="Add Sender" subtitle="An Ethereal SMTP account will be auto-created" onClose={onClose} size="sm">
+    <Modal title="Add Sender" subtitle={form.useCustomSmtp ? "Configure your own SMTP server" : "An Ethereal SMTP account will be auto-created"} onClose={onClose} size="md">
       <form onSubmit={handleSubmit} className="p-5 space-y-4">
         <div>
           <label className="label">Display Name *</label>
@@ -71,10 +89,73 @@ function AddSenderModal({ onClose, onAdded }) {
           />
           <p className="text-2xs text-zinc-600 mt-1.5">Maximum emails per hour from this sender</p>
         </div>
-        <div className="text-xs text-zinc-600 rounded-xl px-3.5 py-3"
-          style={{ background: 'rgba(255,255,255,0.02)', border: '1px solid rgba(255,255,255,0.06)' }}>
-          No real emails will be sent — preview links appear in the Sent table via Ethereal.
+
+        <div className="pt-2">
+          <label className="flex items-center gap-2 cursor-pointer">
+            <input 
+              type="checkbox" 
+              className="rounded border-zinc-700 bg-zinc-800/50 text-brand-500 focus:ring-brand-500/50"
+              checked={form.useCustomSmtp}
+              onChange={set('useCustomSmtp')}
+            />
+            <span className="text-sm font-medium text-zinc-300">Use Custom SMTP Credentials</span>
+          </label>
         </div>
+
+        {form.useCustomSmtp && (
+          <div className="space-y-4 pt-2 border-t border-white/5">
+            <div className="grid grid-cols-2 gap-4">
+              <div>
+                <label className="label">SMTP Host *</label>
+                <input
+                  className="input"
+                  placeholder="smtp.gmail.com"
+                  value={form.smtpHost}
+                  onChange={set('smtpHost')}
+                  required={form.useCustomSmtp}
+                />
+              </div>
+              <div>
+                <label className="label">SMTP Port *</label>
+                <input
+                  type="number"
+                  className="input"
+                  placeholder="465"
+                  value={form.smtpPort}
+                  onChange={set('smtpPort')}
+                  required={form.useCustomSmtp}
+                />
+              </div>
+            </div>
+            <div>
+              <label className="label">SMTP Username</label>
+              <input
+                className="input"
+                placeholder="Leave blank to use Sender Email"
+                value={form.smtpUser}
+                onChange={set('smtpUser')}
+              />
+            </div>
+            <div>
+              <label className="label">App Password *</label>
+              <input
+                type="password"
+                className="input"
+                placeholder="16-digit app password"
+                value={form.smtpPass}
+                onChange={set('smtpPass')}
+                required={form.useCustomSmtp}
+              />
+            </div>
+          </div>
+        )}
+
+        {!form.useCustomSmtp && (
+          <div className="text-xs text-zinc-600 rounded-xl px-3.5 py-3"
+            style={{ background: 'rgba(255,255,255,0.02)', border: '1px solid rgba(255,255,255,0.06)' }}>
+            No real emails will be sent — preview links appear in the Sent table via Ethereal.
+          </div>
+        )}
         <div className="flex justify-end gap-2 pt-1">
           <button type="button" onClick={onClose} className="btn-secondary">Cancel</button>
           <button type="submit" disabled={saving} className="btn-primary">
@@ -157,12 +238,17 @@ function SenderCard({ sender, onDelete }) {
         <span className="text-2xs px-2 py-0.5 rounded-full bg-surface-200 text-zinc-500 border border-white/7">
           {limit}/hr limit
         </span>
-        {sender.etherealUser && (
-          <span className="flex items-center gap-1 text-2xs text-emerald-400 px-2 py-0.5 rounded-full bg-emerald-500/8 border border-emerald-500/15">
+        {sender.smtpHost ? (
+          <span className="flex items-center gap-1 text-2xs text-brand-500 px-2 py-0.5 rounded-full bg-brand-500/10 border border-brand-500/20">
+            <CheckCircle2 size={10} />
+            Custom SMTP
+          </span>
+        ) : sender.etherealUser ? (
+          <span className="flex items-center gap-1 text-2xs text-emerald-500 px-2 py-0.5 rounded-full bg-emerald-500/10 border border-emerald-500/20">
             <CheckCircle2 size={10} />
             Ethereal SMTP
           </span>
-        )}
+        ) : null}
       </div>
     </div>
   );

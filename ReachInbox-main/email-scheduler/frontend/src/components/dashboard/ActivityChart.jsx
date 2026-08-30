@@ -33,15 +33,15 @@ function deriveChartData(stats, range) {
 const CustomTooltip = ({ active, payload, label }) => {
   if (active && payload && payload.length) {
     return (
-      <div className="card-elevated p-3 rounded-xl border border-white/10 text-xs space-y-1.5">
-        <p className="text-zinc-400 font-medium mb-2">{label}</p>
+      <div className="card-elevated p-3 rounded-xl border border-black/5 text-xs space-y-1.5">
+        <p className="text-slate-500 font-medium mb-2">{label}</p>
         {payload.map((entry) => (
           <div key={entry.name} className="flex items-center justify-between gap-4">
             <span style={{ color: entry.color }} className="flex items-center gap-1.5">
               <span className="w-1.5 h-1.5 rounded-full inline-block" style={{ background: entry.color }} />
               {entry.name}
             </span>
-            <span className="text-zinc-200 font-semibold">{entry.value.toLocaleString()}</span>
+            <span className="text-slate-800 font-semibold">{entry.value.toLocaleString()}</span>
           </div>
         ))}
       </div>
@@ -58,17 +58,17 @@ export function ActivityChart({ stats }) {
     <div className="card p-5">
       <div className="flex items-center justify-between mb-5">
         <div>
-          <p className="text-xs font-semibold text-zinc-500 uppercase tracking-widest">Email Activity</p>
+          <p className="text-xs font-semibold text-slate-500 uppercase tracking-widest">Email Activity</p>
         </div>
-        <div className="flex items-center gap-1 p-1 bg-surface-200 rounded-lg border border-white/7">
+        <div className="flex items-center gap-1 p-1 bg-slate-100/50 rounded-lg border border-black/5">
           {TIME_FILTERS.map((f) => (
             <button
               key={f}
               onClick={() => setRange(f)}
               className={`px-2.5 py-1 rounded-md text-2xs font-semibold transition-all ${
                 range === f
-                  ? 'bg-brand-500/20 text-brand-400 border border-brand-500/25'
-                  : 'text-zinc-600 hover:text-zinc-400'
+                  ? 'bg-brand-500/10 text-brand-600 border border-brand-500/20'
+                  : 'text-slate-500 hover:text-slate-700'
               }`}
             >
               {f}
@@ -86,28 +86,28 @@ export function ActivityChart({ stats }) {
                 <stop offset="95%" stopColor="#7c3aed" stopOpacity={0} />
               </linearGradient>
               <linearGradient id="gradSent" x1="0" y1="0" x2="0" y2="1">
-                <stop offset="5%" stopColor="#34d399" stopOpacity={0.15} />
-                <stop offset="95%" stopColor="#34d399" stopOpacity={0} />
+                <stop offset="5%" stopColor="#10b981" stopOpacity={0.15} />
+                <stop offset="95%" stopColor="#10b981" stopOpacity={0} />
               </linearGradient>
               <linearGradient id="gradFailed" x1="0" y1="0" x2="0" y2="1">
-                <stop offset="5%" stopColor="#f87171" stopOpacity={0.1} />
-                <stop offset="95%" stopColor="#f87171" stopOpacity={0} />
+                <stop offset="5%" stopColor="#ef4444" stopOpacity={0.1} />
+                <stop offset="95%" stopColor="#ef4444" stopOpacity={0} />
               </linearGradient>
             </defs>
-            <CartesianGrid strokeDasharray="3 3" stroke="rgba(255,255,255,0.04)" vertical={false} />
+            <CartesianGrid strokeDasharray="3 3" stroke="rgba(0,0,0,0.06)" vertical={false} />
             <XAxis
               dataKey="name"
-              tick={{ fill: '#3F3F46', fontSize: 10 }}
+              tick={{ fill: '#94a3b8', fontSize: 10 }}
               axisLine={false}
               tickLine={false}
             />
             <YAxis
-              tick={{ fill: '#3F3F46', fontSize: 10 }}
+              tick={{ fill: '#94a3b8', fontSize: 10 }}
               axisLine={false}
               tickLine={false}
               allowDecimals={false}
             />
-            <Tooltip content={<CustomTooltip />} cursor={{ stroke: 'rgba(255,255,255,0.08)', strokeWidth: 1 }} />
+            <Tooltip content={<CustomTooltip />} cursor={{ stroke: 'rgba(0,0,0,0.05)', strokeWidth: 1 }} />
             <Area
               type="monotone"
               dataKey="Scheduled"
@@ -120,35 +120,35 @@ export function ActivityChart({ stats }) {
             <Area
               type="monotone"
               dataKey="Sent"
-              stroke="#34d399"
+              stroke="#10b981"
               strokeWidth={1.5}
               fill="url(#gradSent)"
               dot={false}
-              activeDot={{ r: 3, fill: '#34d399', strokeWidth: 0 }}
+              activeDot={{ r: 3, fill: '#10b981', strokeWidth: 0 }}
             />
             <Area
               type="monotone"
               dataKey="Failed"
-              stroke="#f87171"
+              stroke="#ef4444"
               strokeWidth={1.5}
               fill="url(#gradFailed)"
               dot={false}
-              activeDot={{ r: 3, fill: '#f87171', strokeWidth: 0 }}
+              activeDot={{ r: 3, fill: '#ef4444', strokeWidth: 0 }}
             />
           </AreaChart>
         </ResponsiveContainer>
       </div>
 
       {/* Legend */}
-      <div className="flex items-center gap-5 mt-3 pt-3 border-t border-white/5">
+      <div className="flex items-center gap-5 mt-3 pt-3 border-t border-black/5">
         {[
           { color: '#7c3aed', label: 'Scheduled' },
-          { color: '#34d399', label: 'Sent' },
-          { color: '#f87171', label: 'Failed' },
+          { color: '#10b981', label: 'Sent' },
+          { color: '#ef4444', label: 'Failed' },
         ].map(({ color, label }) => (
           <div key={label} className="flex items-center gap-1.5">
             <span className="w-2 h-2 rounded-full" style={{ background: color }} />
-            <span className="text-2xs text-zinc-500 font-medium">{label}</span>
+            <span className="text-2xs text-slate-500 font-medium">{label}</span>
           </div>
         ))}
       </div>

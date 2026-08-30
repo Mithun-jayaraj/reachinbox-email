@@ -118,9 +118,6 @@ export async function createCampaign({
   };
 }
 
-/**
- * Get all campaigns for a user with summary stats.
- */
 export async function getCampaigns(userId, { page = 1, limit = 20 } = {}) {
   const [campaigns, total] = await Promise.all([
     prisma.emailCampaign.findMany({
@@ -136,7 +133,25 @@ export async function getCampaigns(userId, { page = 1, limit = 20 } = {}) {
     prisma.emailCampaign.count({ where: { userId } }),
   ]);
 
-  return { campaigns, total, page, limit };
+  if (campaigns.length === 0) return { campaigns, total, page, limit };
+
+  // Fetch stats for these campaigns
+  const stats = await prisma.email.groupBy({
+    by: ['campaignId', 'status'],
+    where: { campaignId: { in: campaigns.map(c => c.id) } },
+    _count: { status: true }
+  });
+
+  // Map stats back to campaigns
+  const campaignsWithStats = campaigns.map(campaign => {
+    const emailStats = { scheduled: 0, processing: 0, sent: 0, failed: 0, rate_limited: 0 };
+    stats
+      .filter(s => s.campaignId === campaign.id)
+      .forEach(s => { emailStats[s.status] = s._count.status; });
+    return { ...campaign, emailStats };
+  });
+
+  return { campaigns: campaignsWithStats, total, page, limit };
 }
 
 /**

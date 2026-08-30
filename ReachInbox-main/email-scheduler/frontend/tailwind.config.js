@@ -4,19 +4,27 @@ export default {
   theme: {
     extend: {
       colors: {
-        // Primary Brand — Electric Violet
+        // Primary Brand — Neon Blue
         brand: {
-          50:  '#f3eeff',
-          100: '#e4d9ff',
-          200: '#cab3ff',
-          300: '#a87eff',
-          400: '#8b5cf6',
-          500: '#7c3aed',
-          600: '#6d28d9',
-          700: '#5b21b6',
-          800: '#4c1d95',
-          900: '#3b1580',
-          950: '#1e0a4a',
+          50:  '#ecf9ff',
+          100: '#d5f1ff',
+          200: '#a8e4ff',
+          300: '#63b3ed',
+          400: '#38a8e0',
+          500: '#2196d4',
+          600: '#1a7cb8',
+          700: '#155e8c',
+          800: '#0f4166',
+          900: '#082840',
+          950: '#040f1a',
+        },
+        // Neon accents
+        neon: {
+          blue:   '#63b3ed',
+          purple: '#a78bfa',
+          cyan:   '#22d3ee',
+          green:  '#34d399',
+          amber:  '#fbbf24',
         },
         // Secondary Accent — Electric Blue
         blue: {
@@ -47,6 +55,7 @@ export default {
       },
       fontFamily: {
         sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif'],
+        display: ["'Space Grotesk'", 'Inter', 'system-ui', 'sans-serif'],
         mono: ['JetBrains Mono', 'Fira Code', 'monospace'],
       },
       fontSize: {
@@ -63,12 +72,13 @@ export default {
         '4xl': '2rem',
       },
       boxShadow: {
-        'glow-violet': '0 0 20px rgba(124, 58, 237, 0.15)',
-        'glow-blue': '0 0 20px rgba(59, 130, 246, 0.15)',
-        'glow-emerald': '0 0 20px rgba(52, 211, 153, 0.15)',
-        'card': '0 1px 3px rgba(0,0,0,0.4), 0 0 0 1px rgba(255,255,255,0.05)',
-        'card-hover': '0 4px 16px rgba(0,0,0,0.5), 0 0 0 1px rgba(255,255,255,0.08)',
-        'modal': '0 25px 60px rgba(0,0,0,0.8), 0 0 0 1px rgba(255,255,255,0.08)',
+        'glow-blue':   '0 0 24px rgba(99, 179, 237, 0.25)',
+        'glow-purple': '0 0 24px rgba(167, 139, 250, 0.25)',
+        'glow-cyan':   '0 0 24px rgba(34, 211, 238, 0.25)',
+        'glow-green':  '0 0 24px rgba(52, 211, 153, 0.25)',
+        'card': '0 4px 24px rgba(0,0,0,0.4), 0 0 0 1px rgba(255,255,255,0.05)',
+        'card-hover': '0 8px 32px rgba(0,0,0,0.5), 0 0 0 1px rgba(99,179,237,0.15)',
+        'modal': '0 32px 64px rgba(0,0,0,0.8), 0 0 0 1px rgba(255,255,255,0.07)',
       },
       animation: {
         'fade-in': 'fadeIn 0.2s ease-out',

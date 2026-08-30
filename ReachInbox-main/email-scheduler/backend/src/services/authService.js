@@ -19,9 +19,8 @@ export function setAuthCookie(res, token) {
   res.cookie('auth_token', token, {
     httpOnly: true,
     secure: env.NODE_ENV === 'production',
-    sameSite: env.NODE_ENV === 'production' ? 'strict' : 'lax',
+    sameSite: env.NODE_ENV === 'production' ? 'none' : 'lax',
     maxAge: 7 * 24 * 60 * 60 * 1000, // 7 days
-    domain: env.COOKIE_DOMAIN,
   });
 }
 
@@ -32,7 +31,6 @@ export function clearAuthCookie(res) {
   res.clearCookie('auth_token', {
     httpOnly: true,
     secure: env.NODE_ENV === 'production',
-    sameSite: env.NODE_ENV === 'production' ? 'strict' : 'lax',
-    domain: env.COOKIE_DOMAIN,
+    sameSite: env.NODE_ENV === 'production' ? 'none' : 'lax',
   });
 }

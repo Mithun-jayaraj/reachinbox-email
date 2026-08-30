@@ -15,8 +15,10 @@ async function startServer() {
     await redis.ping();
     logger.info('Redis ping OK');
 
-    // Initialize Elasticsearch
-    await initializeElasticsearch();
+    // Initialize Elasticsearch (non-blocking)
+    initializeElasticsearch().catch(err => {
+      logger.error({ err }, 'Elasticsearch initialization failed, continuing without search');
+    });
 
     const server = app.listen(env.PORT, () => {
       logger.info(

@@ -9,6 +9,10 @@ const createSenderSchema = z.object({
   email: z.string().email(),
   displayName: z.string().min(1).max(100),
   hourlyLimit: z.number().int().min(1).max(10000).default(100),
+  smtpHost: z.string().optional(),
+  smtpPort: z.number().int().optional(),
+  smtpUser: z.string().optional(),
+  smtpPass: z.string().optional(),
 });
 
 // ── POST /api/senders ─────────────────────────────────────────────────────────
@@ -18,7 +22,7 @@ router.post('/', authenticate, async (req, res, next) => {
     const sender = await createSender({ userId: req.user.id, ...data });
 
     // Never return raw credentials
-    const { etherealPassword, ...safeSender } = sender;
+    const { etherealPassword, smtpPass, ...safeSender } = sender;
     res.status(201).json({ success: true, data: safeSender });
   } catch (err) {
     next(err);
@@ -39,7 +43,7 @@ router.get('/', authenticate, async (req, res, next) => {
 router.get('/:id', authenticate, async (req, res, next) => {
   try {
     const sender = await getSenderById(req.params.id, req.user.id);
-    const { etherealPassword, ...safeSender } = sender;
+    const { etherealPassword, smtpPass, ...safeSender } = sender;
     res.json({ success: true, data: safeSender });
   } catch (err) {
     next(err);

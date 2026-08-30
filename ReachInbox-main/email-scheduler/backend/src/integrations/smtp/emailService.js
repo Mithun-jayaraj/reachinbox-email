@@ -19,11 +19,26 @@ export async function getTransporter(sender) {
 
   let config;
 
-  if (sender.etherealUser && sender.etherealPassword) {
+  if (sender.smtpHost && sender.smtpPass) {
+    config = {
+      host: sender.smtpHost,
+      port: sender.smtpPort || (sender.smtpHost.includes('gmail') ? 465 : 587),
+      secure: sender.smtpPort === 465 || sender.smtpHost.includes('gmail'),
+      pool: true,
+      maxConnections: 3,
+      auth: {
+        user: sender.smtpUser || sender.email,
+        pass: sender.smtpPass,
+      },
+    };
+  } else if (sender.etherealUser && sender.etherealPassword) {
     config = {
       host: 'smtp.ethereal.email',
       port: 587,
       secure: false,
+      pool: true,
+      maxConnections: 3,
+      maxMessages: 100,
       auth: {
         user: sender.etherealUser,
         pass: sender.etherealPassword,
@@ -35,6 +50,7 @@ export async function getTransporter(sender) {
       host: env.SMTP_HOST,
       port: env.SMTP_PORT,
       secure: env.SMTP_PORT === 465,
+      pool: true,
       auth: {
         user: env.SMTP_USER,
         pass: env.SMTP_PASS,
@@ -52,6 +68,9 @@ export async function getTransporter(sender) {
       host: 'smtp.ethereal.email',
       port: 587,
       secure: false,
+      pool: true,
+      maxConnections: 3,
+      maxMessages: 100,
       auth: {
         user: testAccount.user,
         pass: testAccount.pass,

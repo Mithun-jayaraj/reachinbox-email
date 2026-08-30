@@ -8,6 +8,7 @@ generator client {
 datasource db {
   provider = "postgresql"
   url      = env("DATABASE_URL")
+  directUrl = env("DIRECT_URL")
 }
 
 model User {
@@ -33,6 +34,10 @@ model Sender {
   displayName      String
   etherealUser     String?
   etherealPassword String?
+  smtpHost         String?
+  smtpPort         Int?
+  smtpUser         String?
+  smtpPass         String?
   hourlyLimit      Int      @default(100)
   createdAt        DateTime @default(now())
   updatedAt        DateTime @updatedAt

@@ -18,13 +18,13 @@ function CampaignCard({ campaign, onReschedule }) {
   const status = campaign.status || (sent === total && total > 0 ? 'completed' : sent > 0 ? 'running' : 'scheduled');
 
   return (
-    <div className="card p-5 hover:border-white/10 transition-all duration-200 group flex flex-col relative">
+    <div className="card p-5 hover:border-black/5 transition-all duration-200 group flex flex-col relative vision-glass">
       <div className="flex items-start justify-between mb-3">
         <div className="flex-1 min-w-0 mr-3">
-          <p className="text-sm font-semibold text-zinc-200 truncate group-hover:text-white transition-colors">
+          <p className="text-sm font-semibold text-slate-800 truncate group-hover:text-slate-900 transition-colors">
             {campaign.subject}
           </p>
-          <p className="text-xs text-zinc-600 mt-0.5">
+          <p className="text-xs text-slate-500 font-medium mt-0.5">
             {campaign.sender?.displayName || campaign.sender?.email || 'Unknown sender'}
           </p>
         </div>
@@ -38,7 +38,7 @@ function CampaignCard({ campaign, onReschedule }) {
               Edit
             </button>
           )}
-          <Link to={`/dashboard/campaigns/${campaign.id}`} className="text-zinc-700 hover:text-zinc-500 transition-colors ml-1">
+          <Link to={`/dashboard/campaigns/${campaign.id}`} className="text-slate-400 hover:text-slate-600 transition-colors ml-1">
             <ChevronRight size={14} />
           </Link>
         </div>
@@ -55,31 +55,31 @@ function CampaignCard({ campaign, onReschedule }) {
               />
             </div>
             <div className="flex items-center justify-between mt-1.5">
-              <span className="text-2xs text-zinc-600">{sent.toLocaleString()} / {total.toLocaleString()} sent</span>
-              <span className="text-2xs font-semibold text-zinc-400">{progress}%</span>
+              <span className="text-2xs text-slate-500 font-medium">{sent.toLocaleString()} / {total.toLocaleString()} sent</span>
+              <span className="text-2xs font-semibold text-slate-700">{progress}%</span>
             </div>
           </div>
         )}
 
         {/* Stats row */}
-        <div className="flex items-center gap-4 pt-3" style={{ borderTop: '1px solid rgba(255,255,255,0.05)' }}>
+        <div className="flex items-center gap-4 pt-3" style={{ borderTop: '1px solid rgba(0,0,0,0.05)' }}>
           <div className="flex items-center gap-1.5">
-            <Users size={11} className="text-zinc-600" />
-            <span className="text-2xs text-zinc-500">{total.toLocaleString()} recipients</span>
+            <Users size={11} className="text-slate-400" />
+            <span className="text-2xs text-slate-500 font-medium">{total.toLocaleString()} recipients</span>
           </div>
           {sent > 0 && (
             <div className="flex items-center gap-1.5">
               <CheckCircle size={11} className="text-emerald-500" />
-              <span className="text-2xs text-zinc-500">{sent.toLocaleString()} sent</span>
+              <span className="text-2xs text-slate-500 font-medium">{sent.toLocaleString()} sent</span>
             </div>
           )}
           {failed > 0 && (
             <div className="flex items-center gap-1.5">
               <AlertCircle size={11} className="text-red-500" />
-              <span className="text-2xs text-zinc-500">{failed} failed</span>
+              <span className="text-2xs text-slate-500 font-medium">{failed} failed</span>
             </div>
           )}
-          <span className="ml-auto text-2xs text-zinc-700">
+          <span className="ml-auto text-2xs text-slate-400 font-medium">
             {new Date(campaign.createdAt).toLocaleDateString()}
           </span>
         </div>
@@ -118,10 +118,10 @@ export default function CampaignsPage() {
       <div className="flex items-start justify-between">
         <div>
           <h1 className="page-header-title flex items-center gap-2.5">
-            <Layers size={20} className="text-blue-400" />
+            <Layers size={20} className="text-blue-500" />
             Campaigns
           </h1>
-          <p className="text-xs text-zinc-500 mt-1">
+          <p className="text-xs text-slate-500 mt-1 font-medium">
             {loading ? 'Loading…' : `${total.toLocaleString()} campaign${total !== 1 ? 's' : ''}`}
           </p>
         </div>

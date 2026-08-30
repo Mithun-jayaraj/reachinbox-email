@@ -5,18 +5,20 @@ import { logger } from '../config/logger.js';
 /**
  * Create a new sender with optional auto-Ethereal credentials.
  */
-export async function createSender({ userId, email, displayName, hourlyLimit }) {
-  // Auto-create Ethereal account for new senders
+export async function createSender({ userId, email, displayName, hourlyLimit, smtpHost, smtpPort, smtpUser, smtpPass }) {
   let etherealUser = null;
   let etherealPassword = null;
 
-  try {
-    const testAccount = await nodemailer.createTestAccount();
-    etherealUser = testAccount.user;
-    etherealPassword = testAccount.pass;
-    logger.info({ email }, 'Auto-created Ethereal account for new sender');
-  } catch (err) {
-    logger.warn({ err }, 'Could not auto-create Ethereal account');
+  // Auto-create Ethereal account only if custom SMTP isn't provided
+  if (!smtpHost || !smtpPass) {
+    try {
+      const testAccount = await nodemailer.createTestAccount();
+      etherealUser = testAccount.user;
+      etherealPassword = testAccount.pass;
+      logger.info({ email }, 'Auto-created Ethereal account for new sender');
+    } catch (err) {
+      logger.warn({ err }, 'Could not auto-create Ethereal account');
+    }
   }
 
   return prisma.sender.create({
@@ -27,6 +29,10 @@ export async function createSender({ userId, email, displayName, hourlyLimit }) 
       hourlyLimit: hourlyLimit || 100,
       etherealUser,
       etherealPassword,
+      smtpHost,
+      smtpPort,
+      smtpUser,
+      smtpPass,
     },
   });
 }
@@ -45,8 +51,10 @@ export async function getSenders(userId) {
       hourlyLimit: true,
       createdAt: true,
       updatedAt: true,
-      // Never expose etherealPassword
+      // Expose these for UI badges
       etherealUser: true,
+      smtpHost: true,
+      // Never expose etherealPassword or smtpPass
     },
   });
 }
